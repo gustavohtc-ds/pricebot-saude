@@ -1,0 +1,220 @@
+[
+  {
+    "id": "site-exemplo",
+    "name": "Site de exemplo (não implementado)",
+    "url": "https://example.invalid",
+    "integration_type": "structured_data",
+    "status": "inactive",
+    "adapter": null,
+    "settings": {
+      "methods": ["structured_data", "html"],
+      "api_allowed": false,
+      "timeout_seconds": 20,
+      "max_attempts": 2,
+      "retry_delay_seconds": 1
+    }
+  },
+  {
+    "id": "cremer",
+    "name": "Cremer",
+    "url": "https://www.dentalcremer.com.br/",
+    "integration_type": "api",
+    "status": "active",
+    "adapter": "scrapers.cremer:CremerAdapter",
+    "settings": {
+      "methods": ["api", "structured_data", "html"],
+      "api_allowed": true,
+      "search_endpoint": "https://searches.smarthint.co/v3/Search/GetPrimarySearch",
+      "shcode": "SH-743969",
+      "page_size": 8,
+      "detail_limit": 20,
+      "max_pages": 8,
+      "timeout_seconds": 20,
+      "max_attempts": 2,
+      "retry_delay_seconds": 1
+    }
+  },
+  {
+    "id": "dental-speed",
+    "name": "Dental Speed",
+    "url": "https://www.dentalspeed.com/",
+    "integration_type": "structured_data",
+    "status": "active",
+    "adapter": "scrapers.auto:AutoDiscoveryAdapter",
+    "settings": {
+      "methods": ["structured_data", "html"],
+      "api_allowed": false,
+      "timeout_seconds": 20,
+      "max_attempts": 2,
+      "retry_delay_seconds": 1,
+      "max_pages": 6,
+      "category_urls": {
+        "mascara": ["https://www.dentalspeed.com/descartaveis/mascara.html"]
+      }
+    }
+  },
+  {
+    "id": "surya-dental",
+    "name": "Surya Dental",
+    "url": "https://www.suryadental.com.br/",
+    "integration_type": "structured_data",
+    "status": "active",
+    "adapter": "scrapers.auto:AutoDiscoveryAdapter",
+    "settings": {
+      "methods": ["api", "structured_data", "html"],
+      "api_allowed": true,
+      "http_transport": "powershell",
+      "magento_graphql": true,
+      "graphql_endpoint": "https://www.suryadental.com.br/graphql",
+      "page_size": 50,
+      "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1",
+      "timeout_seconds": 20,
+      "max_attempts": 2,
+      "retry_delay_seconds": 1,
+      "max_pages": 6,
+      "category_urls": {
+        "mascara": ["https://www.suryadental.com.br/descartaveis/mascara.html"]
+      }
+    }
+  },
+  {
+    "id": "med-sul",
+    "name": "Med Sul",
+    "url": "https://www.dentalmedsul.com.br/",
+    "integration_type": "structured_data",
+    "status": "active",
+    "adapter": "scrapers.auto:AutoDiscoveryAdapter",
+    "settings": {
+      "methods": ["structured_data", "html"],
+      "api_allowed": false,
+      "timeout_seconds": 20,
+      "max_attempts": 2,
+      "retry_delay_seconds": 1,
+      "max_pages": 6,
+      "category_urls": {
+        "mascara": ["https://www.dentalmedsul.com.br/descartaveis/mascara.html"]
+      }
+    }
+  },
+  {
+    "id": "dentalshop",
+    "name": "DentalShop",
+    "url": "https://www.dentalshop.com.br/",
+    "integration_type": "structured_data",
+    "status": "active",
+    "adapter": "scrapers.auto:AutoDiscoveryAdapter",
+    "settings": {
+      "methods": ["api", "structured_data", "html"],
+      "api_allowed": true,
+      "vtex_account": "dentalshop",
+      "timeout_seconds": 20,
+      "max_attempts": 2,
+      "retry_delay_seconds": 1,
+      "max_pages": 6,
+      "category_urls": {
+        "mascara": ["https://www.dentalshop.com.br/descartaveis/mascara.html"]
+      }
+    }
+  },
+  {
+    "id": "utilidades-clinicas",
+    "name": "Utilidades Clínicas",
+    "url": "https://www.utilidadesclinicas.com.br/",
+    "integration_type": "structured_data",
+    "status": "active",
+    "adapter": "scrapers.auto:AutoDiscoveryAdapter",
+    "settings": {
+      "methods": ["structured_data", "html"],
+      "api_allowed": false,
+      "timeout_seconds": 20,
+      "max_attempts": 2,
+      "retry_delay_seconds": 1,
+      "max_pages": 6,
+      "category_urls": {
+        "mascara": ["https://www.utilidadesclinicas.com.br/descartaveis/mascara.html"]
+      }
+    }
+  },
+  {
+    "id": "magazine-medica",
+    "name": "Magazine Médica",
+    "url": "https://magazinemedica.com.br/",
+    "integration_type": "structured_data",
+    "status": "active",
+    "adapter": "scrapers.auto:AutoDiscoveryAdapter",
+    "settings": {
+      "methods": ["structured_data", "html"],
+      "api_allowed": false,
+      "timeout_seconds": 20,
+      "max_attempts": 2,
+      "retry_delay_seconds": 1,
+      "max_pages": 6,
+      "category_urls": {
+        "mascara": ["https://magazinemedica.com.br/busca/?q=mascara"]
+      }
+    }
+  },
+  {
+    "id": "protsaude",
+    "name": "ProtSaúde",
+    "url": "https://protsaude.com.br/",
+    "integration_type": "structured_data",
+    "status": "active",
+    "adapter": "scrapers.auto:AutoDiscoveryAdapter",
+    "settings": {
+      "methods": ["structured_data", "html"],
+      "api_allowed": false,
+      "timeout_seconds": 20,
+      "max_attempts": 2,
+      "retry_delay_seconds": 1,
+      "max_pages": 6,
+      "category_urls": {
+        "mascara": ["https://protsaude.com.br/descartaveis/mascara"]
+      }
+    }
+  },
+  {
+    "id": "farmacias-sao-joao",
+    "name": "Farmácias São João",
+    "url": "https://www.saojoaofarmacias.com.br/",
+    "integration_type": "api",
+    "status": "active",
+    "adapter": "scrapers.auto:AutoDiscoveryAdapter",
+    "settings": {
+      "methods": ["api", "structured_data", "html"],
+      "api_allowed": true,
+      "vtex_account": "saojoaofarmacias",
+      "vtex_api_url": "https://lojavtex.saojoaofarmacias.com.br/",
+      "http_transport": "powershell",
+      "timeout_seconds": 20,
+      "max_attempts": 1,
+      "retry_delay_seconds": 1,
+      "max_pages": 6,
+      "category_urls": {
+        "mascara": ["https://www.saojoaofarmacias.com.br/s/mascara%20tripla%20descartavel"]
+      },
+      "category_search_terms": {
+        "mascara": ["mascara tripla descartavel"]
+      }
+    }
+  },
+  {
+    "id": "farmacias-sao-paulo",
+    "name": "Farmácias São Paulo",
+    "url": "https://www.farmaciassaopaulo.com.br/",
+    "integration_type": "structured_data",
+    "status": "active",
+    "adapter": "scrapers.auto:AutoDiscoveryAdapter",
+    "settings": {
+      "methods": ["structured_data", "html"],
+      "api_allowed": false,
+      "timeout_seconds": 20,
+      "max_attempts": 2,
+      "retry_delay_seconds": 1,
+      "max_pages": 6,
+      "category_urls": {
+        "mascara": ["https://www.farmaciassaopaulo.com.br/descartaveis/mascara.html"]
+      }
+    }
+  }
+]
