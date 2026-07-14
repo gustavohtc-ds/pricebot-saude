@@ -1,0 +1,15 @@
+{
+  "items": [
+    {
+      "name": "Seringa 5 ml",
+      "cash_price": "R$ 24,90",
+      "installment_price": "R$ 27,00",
+      "installment_details": "3x de R$ 9,00",
+      "discount_condition": "R$ 24,90 somente via PIX",
+      "package": "Caixa com 100 unidades",
+      "stock": "12 unidades",
+      "shipping": null,
+      "url": "https://example.test/seringa"
+    }
+  ]
+}

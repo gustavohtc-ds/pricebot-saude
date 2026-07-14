@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Ambientes virtuais
+.venv/
+venv/
+env/
+
+# Arquivos locais e resultados gerados
+outputs/
+tmp/
+*.log
+*.xlsx
+
+# Editores e sistema operacional
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Materiais locais que não fazem parte do PriceBot
+codex-pets-vscode/
+--analyze-site

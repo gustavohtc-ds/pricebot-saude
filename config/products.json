@@ -1,0 +1,34 @@
+[
+  {
+    "id": "luva-procedimento-m",
+    "name": "Luva de procedimento tamanho M",
+    "brand": null,
+    "code": null,
+    "sku": null,
+    "ean": null,
+    "package": "Caixa com 100 unidades",
+    "model": null,
+    "category": "descartáveis",
+    "terms": ["luva procedimento M", "luva descartável média"],
+    "specifications": {
+      "size": "M",
+      "material": "a definir"
+    }
+  },
+  {
+    "id": "mascara-cirurgica-tripla",
+    "name": "Máscara cirúrgica tripla",
+    "brand": null,
+    "code": null,
+    "sku": null,
+    "ean": null,
+    "package": "Caixa com 50 unidades",
+    "model": null,
+    "category": "proteção",
+    "terms": ["máscara cirúrgica tripla", "máscara descartável 3 camadas"],
+    "specifications": {
+      "layers": "3",
+      "disposable": "sim"
+    }
+  }
+]
