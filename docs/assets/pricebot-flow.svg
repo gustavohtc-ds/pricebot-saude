@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="330" viewBox="0 0 1200 330" role="img" aria-labelledby="title desc">
+  <title id="title">Fluxo de funcionamento do PriceBot Saúde</title>
+  <desc id="desc">O produto pesquisado passa pelas fontes disponíveis, pela normalização, pela validação e é exportado em formatos reutilizáveis.</desc>
+
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#081c2c"/>
+      <stop offset="1" stop-color="#0a3e49"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4cc9f0"/>
+      <stop offset="1" stop-color="#42d3a4"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#020b12" flood-opacity="0.35"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#4cc9f0"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="330" rx="28" fill="url(#background)"/>
+  <path d="M0 265 C260 200 440 330 710 250 S1020 185 1200 235 V330 H0Z" fill="#0b5960" opacity="0.28"/>
+
+  <text x="62" y="58" fill="#f3fbff" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700">Da pesquisa ao resultado</text>
+  <text x="62" y="87" fill="#a8c8d5" font-family="Segoe UI, Arial, sans-serif" font-size="15">Cada etapa protege a qualidade da comparação e mantém as lojas independentes.</text>
+
+  <g filter="url(#shadow)" font-family="Segoe UI, Arial, sans-serif">
+    <g transform="translate(62 123)">
+      <rect width="205" height="130" rx="18" fill="#102f42" stroke="#27566a"/>
+      <circle cx="35" cy="35" r="19" fill="#123f55"/>
+      <path d="M27 35h16M35 27v16" stroke="#4cc9f0" stroke-width="3" stroke-linecap="round"/>
+      <text x="65" y="40" fill="#f3fbff" font-size="18" font-weight="700">Pesquisa</text>
+      <text x="24" y="76" fill="#b7d1dc" font-size="14">Produto e termos</text>
+      <text x="24" y="99" fill="#b7d1dc" font-size="14">de busca definidos</text>
+    </g>
+
+    <g transform="translate(326 123)">
+      <rect width="230" height="130" rx="18" fill="#102f42" stroke="#27566a"/>
+      <circle cx="35" cy="35" r="19" fill="#123f55"/>
+      <path d="M25 31h20M25 38h20" stroke="#4cc9f0" stroke-width="3" stroke-linecap="round"/>
+      <text x="65" y="40" fill="#f3fbff" font-size="18" font-weight="700">Fontes</text>
+      <text x="24" y="74" fill="#b7d1dc" font-size="13">API autorizada</text>
+      <text x="24" y="95" fill="#b7d1dc" font-size="13">Dados estruturados</text>
+      <text x="24" y="116" fill="#b7d1dc" font-size="13">HTML público</text>
+    </g>
+
+    <g transform="translate(615 123)">
+      <rect width="230" height="130" rx="18" fill="#102f42" stroke="#27566a"/>
+      <circle cx="35" cy="35" r="19" fill="#123f55"/>
+      <path d="M26 35l6 6 12-14" fill="none" stroke="#42d3a4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="65" y="40" fill="#f3fbff" font-size="18" font-weight="700">Validação</text>
+      <text x="24" y="76" fill="#b7d1dc" font-size="14">Normalização</text>
+      <text x="24" y="99" fill="#b7d1dc" font-size="14">Exata · provável · semelhante</text>
+    </g>
+
+    <g transform="translate(904 123)">
+      <rect width="234" height="130" rx="18" fill="#103a42" stroke="#299280"/>
+      <circle cx="35" cy="35" r="19" fill="#145044"/>
+      <path d="M27 35h16M38 30l5 5-5 5" fill="none" stroke="#42d3a4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="65" y="40" fill="#f3fbff" font-size="18" font-weight="700">Resultado</text>
+      <text x="24" y="76" fill="#c0ddd5" font-size="14">JSON · CSV · XLSX</text>
+      <text x="24" y="99" fill="#c0ddd5" font-size="14">Markdown e histórico</text>
+    </g>
+  </g>
+
+  <g fill="none" stroke="#4cc9f0" stroke-width="3" marker-end="url(#arrow)">
+    <path d="M277 188 H314"/>
+    <path d="M566 188 H603"/>
+    <path d="M855 188 H892"/>
+  </g>
+
+  <rect x="62" y="286" width="1076" height="4" rx="2" fill="url(#accent)" opacity="0.75"/>
+</svg>

@@ -1,20 +1,54 @@
-# PriceBot Saúde
+<div align="center">
+  <img src="docs/assets/pricebot-banner.svg" alt="PriceBot Saúde — comparação responsável de preços" width="100%">
+</div>
 
-Comparador de preços em Python para produtos odontológicos e hospitalares.
+<div align="center">
 
-O PriceBot nasceu para tirar uma tarefa repetitiva da frente: consultar o mesmo item em várias lojas, conferir se as ofertas realmente correspondem ao produto procurado e organizar os resultados para análise. Ele coleta apenas informações públicas, mantém cada loja isolada em seu próprio adaptador e não tenta contornar login, CAPTCHA ou bloqueios.
+[![Testes](https://github.com/gustavohtc-ds/pricebot-saude/actions/workflows/tests.yml/badge.svg)](https://github.com/gustavohtc-ds/pricebot-saude/actions/workflows/tests.yml)
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![Status](https://img.shields.io/badge/status-em%20desenvolvimento-0EA5E9)
+![Coleta](https://img.shields.io/badge/coleta-responsável-14B8A6)
 
-## O que ele faz
+**Comparador de preços em Python para produtos odontológicos e hospitalares.**
 
-- pesquisa produtos cadastrados ou itens informados pela linha de comando;
-- consulta APIs autorizadas, dados estruturados e HTML público, nessa ordem;
-- compara EAN, código, SKU, marca, modelo, embalagem e descrição;
-- separa correspondências exatas, prováveis e produtos apenas semelhantes;
-- exporta os resultados em JSON, CSV, XLSX e Markdown;
-- mantém um histórico cumulativo por item;
-- continua a pesquisa nas outras lojas quando uma integração falha.
+[Visão geral](#visão-geral) · [Como funciona](#como-funciona) · [Começar](#primeiros-passos) · [Exemplos](#exemplos-de-uso) · [Testes](#testes)
 
-## Como o projeto funciona
+</div>
+
+## Visão geral
+
+O PriceBot nasceu para tirar uma tarefa repetitiva da frente: consultar o mesmo item em várias lojas, conferir se as ofertas realmente correspondem ao produto procurado e organizar os resultados para análise.
+
+Ele coleta apenas informações públicas, mantém cada loja isolada em seu próprio adaptador e não tenta contornar login, CAPTCHA ou bloqueios.
+
+| Capacidade | Como o projeto resolve |
+| --- | --- |
+| Pesquisa em múltiplas lojas | Adaptadores independentes impedem que uma falha pare toda a execução |
+| Validação do produto | Compara EAN, código, SKU, marca, modelo, embalagem e descrição |
+| Fontes de dados | Prioriza API autorizada, dados estruturados e, por último, HTML público |
+| Resultados reutilizáveis | Exporta JSON, CSV, XLSX e Markdown, além de manter histórico por item |
+| Coleta conservadora | Interrompe o acesso diante de login, CAPTCHA, 401, 403, 429 ou bloqueios |
+
+## Exemplo de resultado
+
+O resumo em Markdown apresenta a melhor oferta compatível sem esconder divergências entre produtos:
+
+| Produto | Loja | Classificação | Preço | Observação |
+| --- | --- | --- | ---: | --- |
+| Máscara cirúrgica tripla | Loja A | provável | R$ 18,90 | Caixa com 50 unidades |
+| Luva de procedimento M | Loja B | exata | R$ 27,50 | EAN e embalagem confirmados |
+
+> Os valores acima são apenas ilustrativos. Cada execução registra a fonte, a data da coleta e os campos realmente encontrados.
+
+## Como funciona
+
+<div align="center">
+  <img src="docs/assets/pricebot-flow.svg" alt="Fluxo do PriceBot Saúde: pesquisa, fontes, validação e resultado" width="100%">
+</div>
+
+Cada loja é independente. Se uma delas estiver fora do ar ou mudar sua página, as demais continuam sendo consultadas.
+
+### Estrutura do projeto
 
 ```text
 config/      produtos e lojas cadastrados
@@ -24,24 +58,18 @@ tests/       testes unitários e respostas locais de exemplo
 outputs/     arquivos gerados em cada execução (não versionados)
 ```
 
-O fluxo principal é simples:
+## Primeiros passos
 
-```text
-produto → lojas ativas → coleta segura → validação da oferta → comparação → arquivos de saída
-```
-
-Cada loja é independente. Se uma delas estiver fora do ar ou mudar sua página, as demais continuam sendo consultadas.
-
-## Requisitos
+### Requisitos
 
 - Python 3.10 ou mais recente;
 - nenhuma dependência externa para executar o núcleo do projeto.
 
-## Primeiros passos
-
 Clone o repositório, entre na pasta e crie um ambiente virtual:
 
 ```powershell
+git clone https://github.com/gustavohtc-ds/pricebot-saude.git
+cd pricebot-saude
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -e .
@@ -59,17 +87,18 @@ Também é possível rodar sem instalar o comando:
 python -m pricebot
 ```
 
-Os principais arquivos são gravados em `outputs/`:
+### Arquivos gerados
 
-- `comparison.json`: resultado completo, justificativas e falhas;
-- `comparison.csv` e `comparison.xlsx`: dados tabulares;
-- `comparison.md`: resumo das melhores ofertas;
-- `historico/<item>.csv`: histórico acumulado de cada produto;
-- `pricebot.log`: detalhes da execução.
+- `outputs/comparison.json`: resultado completo, justificativas e falhas;
+- `outputs/comparison.csv` e `outputs/comparison.xlsx`: dados tabulares;
+- `outputs/comparison.md`: resumo das melhores ofertas;
+- `outputs/historico/<item>.csv`: histórico acumulado por produto;
+- `outputs/pricebot.log`: detalhes da execução.
 
 ## Exemplos de uso
 
-Pesquisar um item sem alterar o cadastro:
+<details>
+<summary><strong>Pesquisar um item sem alterar o cadastro</strong></summary>
 
 ```powershell
 pricebot `
@@ -77,13 +106,19 @@ pricebot `
   --terms "luva nitrílica m,luva de procedimento nitrílica média"
 ```
 
-Pesquisar somente um produto e uma loja já cadastrados:
+</details>
+
+<details>
+<summary><strong>Pesquisar somente um produto e uma loja cadastrados</strong></summary>
 
 ```powershell
 pricebot --only-product mascara-cirurgica-tripla --only-site cremer
 ```
 
-Pesquisar todos os itens encontrados em uma categoria:
+</details>
+
+<details>
+<summary><strong>Pesquisar uma categoria inteira</strong></summary>
 
 ```powershell
 pricebot `
@@ -93,17 +128,22 @@ pricebot `
   --output outputs/mascaras
 ```
 
-Fazer uma inspeção inicial de um site público:
+</details>
+
+<details>
+<summary><strong>Fazer a inspeção inicial de um site público</strong></summary>
 
 ```powershell
 pricebot --analyze-site https://loja.example --query "máscara descartável"
 ```
 
+</details>
+
 ## Cadastros sem mexer no código
 
 Os produtos ficam em `config/products.json` e os sites em `config/sites.json`. Também é possível criar registros pela linha de comando.
 
-Novo produto:
+### Novo produto
 
 ```powershell
 pricebot --add-product `
@@ -115,7 +155,7 @@ pricebot --add-product `
   --terms "máscara tripla ssplus,máscara descartável ssplus"
 ```
 
-Novo site com descoberta automática:
+### Novo site com descoberta automática
 
 ```powershell
 pricebot --add-site `
@@ -171,6 +211,8 @@ python -m unittest discover -s tests -v
 ```
 
 Os testes usam páginas HTML e respostas JSON armazenadas em `tests/fixtures/`; eles não acessam lojas reais. A suíte cobre preços brasileiros, estoque, embalagem, descontos condicionais, mudanças de estrutura, dados ausentes e continuidade após falhas.
+
+O workflow em `.github/workflows/tests.yml` executa a mesma suíte automaticamente no GitHub Actions para Python 3.10, 3.12 e 3.14.
 
 ## Estado do projeto
 
